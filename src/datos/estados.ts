@@ -8,14 +8,15 @@ import { estilos } from './constantes'
 import { borrarArchivoDeFoto, quitarFoto, subirFoto, type DestinoDeFoto } from './fotos'
 import type { DatosDeEstado, EstadoMar, EstadoMarAdmin, EstiloId, ResultadoAdmin } from './tipos'
 
-type FilaEstado = { id: string; nombre: string; estado_interno: string; ensenanza: string; estilo: EstiloId; foto: string | null; orden: number; publicado: boolean }
+type FilaEstado = { id: string; nombre: string; estado_interno: string; ensenanza: string; texto: string | null; estilo: EstiloId; foto: string | null; orden: number; publicado: boolean }
 
-export const COLUMNAS_ESTADO = 'id,nombre,estado_interno,ensenanza,estilo,foto,orden,publicado'
+export const COLUMNAS_ESTADO = 'id,nombre,estado_interno,ensenanza,texto,estilo,foto,orden,publicado'
 export const mapEstado = (f: FilaEstado): EstadoMar => ({
   id: f.id,
   nombre: f.nombre,
   estadoInterno: f.estado_interno,
   ensenanza: f.ensenanza,
+  texto: f.texto,
   estilo: f.estilo,
   fotoUrl: f.foto ? urlPublica(f.foto) : null,
 })
@@ -47,6 +48,7 @@ function validar(d: DatosDeEstado): Record<string, string> {
   const e: Record<string, string> = {}
   if (!d.nombre.trim() || d.nombre.trim().length > 60) e.nombre = 'Entre 1 y 60 caracteres.'
   if (!d.estadoInterno.trim() || d.estadoInterno.trim().length > 200) e.estadoInterno = 'Entre 1 y 200 caracteres.'
+  if (d.texto.trim().length > 4000) e.texto = 'Hasta 4000 caracteres.'
   if (!d.ensenanza.trim() || d.ensenanza.trim().length > 300) e.ensenanza = 'Entre 1 y 300 caracteres.'
   if (!estilos.some((s) => s.id === d.estilo)) e.estilo = 'Elegí un aspecto de la lista.'
   return e
@@ -57,7 +59,7 @@ export async function guardarEstadoAdmin(idActual: string | null, d: DatosDeEsta
   if (!(await esAdmin())) return NO_ES_ADMIN
   const errores = validar(d)
   if (Object.keys(errores).length) return { ok: false, mensaje: 'Revisá los campos marcados.', errores }
-  const fila = { nombre: d.nombre.trim(), estado_interno: d.estadoInterno.trim(), ensenanza: d.ensenanza.trim(), estilo: d.estilo, publicado: d.publicado }
+  const fila = { nombre: d.nombre.trim(), estado_interno: d.estadoInterno.trim(), ensenanza: d.ensenanza.trim(), texto: d.texto.trim() || null, estilo: d.estilo, publicado: d.publicado }
 
   if (idActual) {
     const { data, error } = await supabase.from('estados').update(fila).eq('id', idActual).select('id').maybeSingle()

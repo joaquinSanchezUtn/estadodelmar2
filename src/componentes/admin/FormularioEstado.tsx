@@ -22,6 +22,7 @@ export default function FormularioEstado({ inicial, onGuardado }: Props) {
   const [nombre, setNombre] = useState(inicial?.nombre ?? '')
   const [estadoInterno, setEstadoInterno] = useState(inicial?.estadoInterno ?? '')
   const [ensenanza, setEnsenanza] = useState(inicial?.ensenanza ?? '')
+  const [texto, setTexto] = useState(inicial?.texto ?? '')
   const [estilo, setEstilo] = useState<EstiloId>(inicial?.estilo ?? 'calma')
   const [publicado, setPublicado] = useState(inicial?.publicado ?? true)
   const [errores, setErrores] = useState<Record<string, string>>({})
@@ -31,7 +32,7 @@ export default function FormularioEstado({ inicial, onGuardado }: Props) {
   const enviar = async (e: FormEvent) => {
     e.preventDefault()
     setPendiente(true)
-    const r = await guardarEstadoAdmin(inicial?.id ?? null, { nombre, estadoInterno, ensenanza, estilo, publicado })
+    const r = await guardarEstadoAdmin(inicial?.id ?? null, { nombre, estadoInterno, ensenanza, texto, estilo, publicado })
     setPendiente(false)
     if (!r.ok) {
       setErrores(r.errores ?? {})
@@ -52,9 +53,11 @@ export default function FormularioEstado({ inicial, onGuardado }: Props) {
         error={errores.nombre}
         ayuda="El título de la tarjeta, por ejemplo «Tormenta»."
       />
-      <AreaTexto etiqueta="Qué se vive acá" ayuda="Por ejemplo: Estrés, preocupación, ansiedad, enojo, miedo." rows={2} maxLength={200} value={estadoInterno} onChange={(e) => setEstadoInterno(e.target.value)} />
+      <AreaTexto etiqueta="Frase de la tarjeta" ayuda="Una frase corta, la que se ve en «¿Cómo está tu mar hoy?». Por ejemplo: Cuando el mar está en calma podemos ver su profundidad." rows={2} maxLength={200} value={estadoInterno} onChange={(e) => setEstadoInterno(e.target.value)} />
       {error(errores.estadoInterno)}
-      <AreaTexto etiqueta="Enseñanza" ayuda="Una frase corta. Va en la tarjeta y en la página de la ventana." rows={2} maxLength={300} value={ensenanza} onChange={(e) => setEnsenanza(e.target.value)} />
+      <AreaTexto etiqueta="Texto de la ventana" ayuda={`Lo que se lee al abrir la ventana, antes de sus temas. Puede ser largo; para separar párrafos, dejá un renglón en blanco. ${texto.length} de 4000.`} rows={10} maxLength={4000} value={texto} onChange={(e) => setTexto(e.target.value)} />
+      {error(errores.texto)}
+      <AreaTexto etiqueta="Enseñanza" ayuda="Una frase corta. Se ve arriba de cada tema de esta ventana." rows={2} maxLength={300} value={ensenanza} onChange={(e) => setEnsenanza(e.target.value)} />
       {error(errores.ensenanza)}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex-1">

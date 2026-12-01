@@ -23,13 +23,15 @@ export type EstadoMar = {
   nombre: string
   estadoInterno: string
   ensenanza: string
+  // El texto largo de la página de la ventana (migración 0023), o null.
+  texto: string | null
   estilo: EstiloId
   // URL pública de la foto, o null: sin foto se ve el dibujo del estilo.
   fotoUrl: string | null
 }
 
 export type EstadoMarAdmin = EstadoMar & { foto: string | null; orden: number; publicado: boolean }
-export type DatosDeEstado = { nombre: string; estadoInterno: string; ensenanza: string; estilo: EstiloId; publicado: boolean }
+export type DatosDeEstado = { nombre: string; estadoInterno: string; ensenanza: string; texto: string; estilo: EstiloId; publicado: boolean }
 
 // Desde dónde se mira el tema (independiente del estado del mar): el pedido original distingue temas
 // psicológicos, filosóficos y transpersonales ("más allá de la personalidad, incluyendo lo espiritual").

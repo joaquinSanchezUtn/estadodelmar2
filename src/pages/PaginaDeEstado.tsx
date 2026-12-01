@@ -7,12 +7,14 @@ import ImagenDeVentana from '../componentes/objetos/ImagenDeVentana'
 import { coloresDe } from '../componentes/objetos/estados/colores'
 import SinDestino from '../componentes/soporte/SinDestino'
 import GrillaDeVentanas from '../componentes/ventana/GrillaDeVentanas'
+import TextoDeVentana from '../componentes/ventana/TextoDeVentana'
 import { listarEstados, listarTemas } from '../datos/contenido'
 import { cn } from '../lib/cn'
+import { conPunto } from '../lib/formato'
 import { estadoDeUrl } from '../lib/estados'
 import { useCarga } from '../lib/useCarga'
 
-// Una página por estado del mar: qué se vive ahí, qué enseña y las ventanas que le corresponden.
+// Una página por ventana: su nombre y frase, el texto largo que escribe la dueña (si hay) y sus temas.
 export default function PaginaDeEstado() {
   const { id } = useParams()
   const { datos: estados } = useCarga('estados', listarEstados, true)
@@ -41,8 +43,7 @@ export default function PaginaDeEstado() {
             <>
               <p className="mb-3 text-etiqueta uppercase text-mar-tintaSuave">Ventana</p>
               <h1 className="mb-4 text-titulo-l md:text-titulo-xl">{estado.nombre}</h1>
-              <p className="mb-5 text-destacado text-mar-tintaSuave">{estado.estadoInterno}.</p>
-              <p className="rounded-burbuja bg-mar-blanco/70 p-4 font-titulo text-titulo-s italic text-mar-tinta">{estado.ensenanza}.</p>
+              <p className="text-destacado text-mar-tintaSuave">{conPunto(estado.estadoInterno)}</p>
             </>
           ) : (
             <div role="status" className="flex flex-col gap-3">
@@ -57,6 +58,8 @@ export default function PaginaDeEstado() {
           <ImagenDeVentana estado={estado} vivo="siempre" autonomo />
         </div>
       </section>
+
+      {estado?.texto && <TextoDeVentana texto={estado.texto} />}
 
       <section className="flex flex-col gap-6 py-4">
         <h2 className="text-center text-titulo-m md:text-titulo-l">Temas de esta ventana</h2>

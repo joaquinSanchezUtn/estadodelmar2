@@ -47,7 +47,7 @@ export default function TarjetasComoFunciona({ pasos, onCambio, error }: Props) 
               </span>
               <div className="flex flex-1 flex-col gap-2">
                 <Campo etiqueta={`Título de la tarjeta ${i + 1}`} value={p.titulo} onChange={(e) => cambiar(p.id, { titulo: e.target.value })} maxLength={60} autoComplete="off" />
-                <AreaTexto etiqueta={`Texto de la tarjeta ${i + 1}`} rows={2} value={p.texto} onChange={(e) => cambiar(p.id, { texto: e.target.value })} maxLength={200} />
+                <AreaTexto etiqueta={`Texto de la tarjeta ${i + 1}`} ayuda="En la página se ve solo el título; este texto aparece al tocar la tarjeta." rows={5} value={p.texto} onChange={(e) => cambiar(p.id, { texto: e.target.value })} maxLength={2000} />
               </div>
               <div className="flex items-center gap-2 md:pt-8">
                 <button type="button" className={boton} disabled={i === 0} aria-label={`Subir la tarjeta ${i + 1}`} onClick={() => mover(i, -1)}>

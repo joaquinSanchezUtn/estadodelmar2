@@ -4,6 +4,7 @@ import { RADIO_CABECERA, idVentana, transicion, transicionLayout, useMovimiento 
 import { listarEnfoques } from '../../datos/contenido'
 import type { EstadoMar, Tema } from '../../datos/tipos'
 import { cn } from '../../lib/cn'
+import { conPunto } from '../../lib/formato'
 import Esqueleto from '../base/Esqueleto'
 import { FlechaIzquierda } from '../base/iconos'
 import ImagenDeVentana from '../objetos/ImagenDeVentana'
@@ -56,7 +57,7 @@ export default function CabeceraTema({ slug, tema, estado }: Props) {
               <p className="text-destacado text-mar-tintaSuave">{tema.descripcion}</p>
               {estado && (
                 <blockquote className="mt-6 rounded-burbuja bg-mar-blanco/70 p-4 font-titulo text-cuerpo italic text-mar-tinta">
-                  {estado.ensenanza}.
+                  {conPunto(estado.ensenanza)}
                 </blockquote>
               )}
             </>

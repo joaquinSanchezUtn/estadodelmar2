@@ -30,3 +30,6 @@ export const resumenPiezas = (piezas: { duracionMin: number | null }[]) => {
   const n = `${piezas.length} ${piezas.length === 1 ? 'pieza' : 'piezas'}`
   return total ? `${n} · ${total} min` : n
 }
+
+// Cierra una frase con punto, salvo que ya termine en un signo (punto, puntos suspensivos, ¡!, ¿?).
+export const conPunto = (frase: string) => (/[.!?…»"]$/.test(frase.trim()) ? frase.trim() : `${frase.trim()}.`)

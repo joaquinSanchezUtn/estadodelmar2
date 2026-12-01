@@ -61,7 +61,7 @@ export async function guardarPortadaAdmin(d: DatosDePortada): Promise<ResultadoA
   largo(t.comoTexto, 200, 'El subtítulo', errores, 'comoTexto')
   if (pasos.length > MAXIMO_PASOS) errores.pasos = `Hasta ${MAXIMO_PASOS} tarjetas.`
   else if (pasos.some((p) => !p.titulo || !p.texto)) errores.pasos = 'Cada tarjeta necesita un título y un texto.'
-  else if (pasos.some((p) => p.titulo.length > 60 || p.texto.length > 200)) errores.pasos = 'Alguna tarjeta quedó demasiado larga (el título hasta 60 caracteres, el texto hasta 200).'
+  else if (pasos.some((p) => p.titulo.length > 60 || p.texto.length > 2000)) errores.pasos = 'Alguna tarjeta quedó demasiado larga (el título hasta 60 caracteres, el texto hasta 2000).'
   if (Object.keys(errores).length) return { ok: false, mensaje: 'Revisá los campos marcados.', errores }
 
   const { data: fila, error: errorLectura } = await supabase.from('portada').select('id').maybeSingle()
